@@ -1,0 +1,29 @@
+{
+  "name": "hydroenergy-pro",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HYDROENERGY PRO – Advanced Fluid Dynamics & Energy Simulation. Laboratorio virtual de balance de energía en sistemas fluidodinámicos (UCV – Ingeniería Mecánica Eléctrica – Grupo 01).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:portable": "vite build --mode portable",
+    "preview": "vite preview",
+    "test:physics": "node tests/physics.test.js"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "5.1.0",
+    "@fontsource/unbounded": "5.1.0",
+    "chart.js": "4.4.6",
+    "gsap": "3.12.5",
+    "jspdf": "2.5.2",
+    "jspdf-autotable": "3.8.4",
+    "katex": "0.16.11",
+    "lucide": "0.460.0",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "vite": "5.4.11",
+    "vite-plugin-singlefile": "2.0.3"
+  }
+}

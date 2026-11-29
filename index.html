@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="HYDROENERGY PRO · Laboratorio virtual de balance de energía en sistemas fluidodinámicos. UCV · Ingeniería Mecánica Eléctrica · Grupo 01." />
+  <meta name="theme-color" content="#071426" />
+  <title>HYDROENERGY PRO · Advanced Fluid Dynamics &amp; Energy Simulation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 18 14 28 14 40a18 18 0 0 0 36 0C50 28 42 18 32 4z' fill='%2327D9F2'/%3E%3Cpath d='M24 42a8 8 0 0 0 8 8' stroke='%23071426' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- ═══════════════ PANTALLA DE INICIO ═══════════════ -->
+  <section id="landing" class="landing" aria-label="Presentación de HYDROENERGY PRO">
+    <canvas id="landing-canvas" aria-hidden="true"></canvas>
+    <div class="landing-aurora" aria-hidden="true"></div>
+    <div class="landing-vignette" aria-hidden="true"></div>
+
+    <header class="landing-top">
+      <div class="inst">
+        <span class="inst-name">Universidad César Vallejo</span>
+        <span class="inst-sub">Facultad de Ingeniería · Ingeniería Mecánica Eléctrica</span>
+      </div>
+      <div class="landing-top-actions">
+        <button class="icon-btn" id="btn-sound" aria-pressed="false" title="Sonido (desactivado)"><i data-lucide="volume-x"></i></button>
+        <button class="icon-btn" id="btn-motion-landing" aria-pressed="false" title="Reducir efectos visuales"><i data-lucide="sparkles"></i></button>
+      </div>
+    </header>
+
+    <main class="landing-center">
+      <p class="course-chip">Principios de Máquinas Electromecánicas · Balance de energía en sistemas fluidodinámicos</p>
+      <h1 class="brand" id="brand-title" aria-label="HYDROENERGY PRO">
+        <span class="brand-word" data-split>HYDROENERGY</span>
+        <span class="brand-pro" data-split>PRO</span>
+      </h1>
+      <p class="brand-sub" id="brand-sub">ADVANCED FLUID DYNAMICS &amp; ENERGY SIMULATION</p>
+      <p class="tagline" id="tagline" aria-label="Comprender la energía. Simular el movimiento. Optimizar el rendimiento.">
+        <span>Comprender la energía.</span> <span>Simular el movimiento.</span> <span>Optimizar el rendimiento.</span>
+      </p>
+
+      <div class="cta-row" id="cta-row">
+        <button class="btn-primary" id="btn-enter">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <i data-lucide="flask-conical"></i><span>INGRESAR AL LABORATORIO</span>
+        </button>
+        <button class="btn-ghost" id="btn-about"><i data-lucide="book-open-text"></i><span>CONOCER EL PROYECTO</span></button>
+      </div>
+
+      <section class="team" aria-labelledby="team-title">
+        <div class="team-head" id="team-title">
+          <span class="team-dev">DESARROLLADO POR</span>
+          <span class="team-group">GRUPO 01</span>
+        </div>
+        <ul class="team-grid" id="team-grid"></ul>
+      </section>
+    </main>
+
+    <footer class="landing-foot">
+      <span>Simulador académico basado en modelos analíticos de flujo unidimensional · no es un solucionador CFD</span>
+    </footer>
+  </section>
+
+  <!-- Modal: conocer el proyecto -->
+  <div class="modal" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar"><i data-lucide="x"></i></button>
+      <div id="about-content"></div>
+    </div>
+  </div>
+
+  <!-- Cargador de transición -->
+  <div class="loader" id="loader" hidden>
+    <div class="loader-ring" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="loader-step" id="loader-step">Inicializando motor físico…</p>
+    <div class="loader-bar"><span id="loader-fill"></span></div>
+    <p class="loader-pct" id="loader-pct">0 %</p>
+  </div>
+
+  <!-- ═══════════════ APLICACIÓN ═══════════════ -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Módulos">
+      <div class="sb-brand">
+        <svg viewBox="0 0 64 64" class="sb-logo" aria-hidden="true"><path d="M32 4C22 18 14 28 14 40a18 18 0 0 0 36 0C50 28 42 18 32 4z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27D9F2"/><stop offset="1" stop-color="#0879C9"/></linearGradient></defs><path d="M24 42a8 8 0 0 0 8 8" stroke="#071426" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <div class="sb-name"><b>HYDROENERGY</b><span>PRO</span></div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="sb-foot">
+        <div class="sb-group">Grupo 01 · UCV</div>
+        <button class="sb-collapse" id="sb-collapse" title="Contraer menú"><i data-lucide="panel-left-close"></i></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+        <div class="tb-title">
+          <h2 id="module-title">Dashboard principal</h2>
+          <p id="module-desc">Estado del sistema de bombeo en tiempo real</p>
+        </div>
+        <div class="tb-status">
+          <span class="pump-pill" id="pump-pill"><span class="dot"></span><span id="pump-pill-text">Bomba detenida</span></span>
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="icon-btn" id="btn-sound-app" title="Sonido"><i data-lucide="volume-x"></i></button>
+          <button class="icon-btn" id="btn-motion" title="Reducir efectos visuales"><i data-lucide="sparkles"></i></button>
+          <button class="icon-btn" id="btn-home" title="Volver a la portada"><i data-lucide="house"></i></button>
+        </div>
+      </header>
+      <div class="toast-stack" id="toasts" aria-live="polite"></div>
+      <main class="views" id="views"></main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
